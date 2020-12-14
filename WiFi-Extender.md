@@ -101,5 +101,7 @@ Where
 **MITSUBISHI_SSID** - Name of network in OUTLANDER PHEV (REMOTE55peee)  
 **MITSUBISHI_PASSWORD** - password from network  
 **6C:C7:EC:2B:00:00** - Mac address of registration. You should replace with your phone mac
+**CarWiFi** - a new SSID of wifi network.  
+**3e7pUrLFgdgwIHI7qhOD4Vz** - password of CarWiFi.  
 
 
