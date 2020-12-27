@@ -206,17 +206,17 @@ set allowed-interface-list=LAN
 set allowed-interface-list=LAN
 /tool sms
 set port=lte1 receive-enabled=yes
-```
-Where
-**CLOUD_IP** - [IP from the server inside Scaleway cloud](#configure-scaleway-cloud)
-**CLOUD_USER** - PPTP Username ([step 8](#configure-scaleway-cloud))
-**CLOUD_PASSWORD** - PPTP password ([step 8](#configure-scaleway-cloud))
-**WIFI_SSID** - Network name with access to the Internet and the Car network
-**WIFI_PASSWORD** - password from network
-**MITSUBISHI_SSID** - Name of network in OUTLANDER PHEV (REMOTE55peee)
-**MITSUBISHI_PASSWORD** - password from network
-**PHONE MAC** - password from network
-**set sim-slot=up** - use upper SIM card
+```  
+Where  
+**CLOUD_IP** - [IP from the server inside Scaleway cloud](#configure-scaleway-cloud)  
+**CLOUD_USER** - PPTP Username ([step 8](#configure-scaleway-cloud))  
+**CLOUD_PASSWORD** - PPTP password ([step 8](#configure-scaleway-cloud))  
+**WIFI_SSID** - Network name with access to the Internet and the Car network  
+**WIFI_PASSWORD** - password from network  
+**MITSUBISHI_SSID** - Name of network in OUTLANDER PHEV (REMOTE55peee)  
+**MITSUBISHI_PASSWORD** - password from network  
+**PHONE MAC** - password from network  
+**set sim-slot=up** - use upper SIM card  
 
 
 
