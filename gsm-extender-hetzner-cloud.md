@@ -207,17 +207,17 @@ set allowed-interface-list=LAN
 set allowed-interface-list=LAN
 /tool sms
 set port=lte1 receive-enabled=yes
-```
-Where
-**CLOUD_IP** - IP from the server inside hetzner cloud
-**CLOUD_USER** - PPTP Username (step 8)
-**CLOUD_PASSWORD** - PPTP password (step 8)
-**WIFI_SSID** - Network name with access to the Internet and the Car network
-**WIFI_PASSWORD** - password from network
-**MITSUBISHI_SSID** - Name of network in OUTLANDER PHEV (REMOTE55peee)
-**MITSUBISHI_PASSWORD** - password from network
-**PHONE MAC** - password from network
-**set sim-slot=up** - use upper SIM card
+```  
+Where  
+**CLOUD_IP** - [IP from the server inside hetzner cloud](#configure-hetzner-cloud)  
+**CLOUD_USER** - PPTP Username ([step 8](#configure-hetzner-cloud))  
+**CLOUD_PASSWORD** - PPTP password ([step 8](#configure-hetzner-cloud))  
+**WIFI_SSID** - Network name with access to the Internet and the Car network  
+**WIFI_PASSWORD** - password from network  
+**MITSUBISHI_SSID** - Name of network in OUTLANDER PHEV (REMOTE55peee)  
+**MITSUBISHI_PASSWORD** - password from network  
+**PHONE MAC** - password from network  
+**set sim-slot=up** - use upper SIM card  
 
 
 
