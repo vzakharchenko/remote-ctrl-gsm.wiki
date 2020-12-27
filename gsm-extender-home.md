@@ -54,7 +54,7 @@ add distance=1 dst-address=192.168.188.0/24 gateway=192.168.188.99
 
 ## Setup Mikrotik in the car [ltap mini lte kit](https://mikrotik.com/product/ltap_mini_lte_kit)
 
-TODO: need to create script to automatically generate configuration
+TODO: need to create script to automatically generate configuration  
 ```
 /interface lte
 set [ find ] name=lte1
@@ -158,28 +158,28 @@ add dont-require-permissions=no name=carConnectionCheck owner=admin policy=ftp,r
 set allowed-interface-list=LAN
 /tool mac-server mac-winbox
 set allowed-interface-list=LAN
-```
-Where
-**YOUR_IP** - public ip of home router
-**WIFI_SSID** - Network name with access to the Internet and the Car network
-**WIFI_PASSWORD** - password from network
-**MITSUBISHI_SSID** - Name of network in OUTLANDER PHEV (REMOTE55peee)
-**MITSUBISHI_PASSWORD** - password from network
+```  
+Where  
+**YOUR_IP** - public ip of home router  
+**WIFI_SSID** - Network name with access to the Internet and the Car network  
+**WIFI_PASSWORD** - password from network  
+**MITSUBISHI_SSID** - Name of network in OUTLANDER PHEV (REMOTE55peee)  
+**MITSUBISHI_PASSWORD** - password from network  
 
 # Ways to build a tunnel
 ## Port forwarding
-1. Mikrotik with Public Ip:
-```add action=dst-nat chain=dstnat dst-port=8080 protocol=tcp to-addresses=192.168.8.46 to-ports=8080```
-2. set public ip on Phone storage ```/storage/emulated/0/phev/ip.txt```
-2. set port on Phone storage ```/storage/emulated/0/phev/port.txt```
+1. Mikrotik with Public Ip:  
+```add action=dst-nat chain=dstnat dst-port=8080 protocol=tcp to-addresses=192.168.8.46 to-ports=8080```  
+2. set public ip on Phone storage ```/storage/emulated/0/phev/ip.txt```  
+2. set port on Phone storage ```/storage/emulated/0/phev/port.txt```  
 
-## Fully secure VPN tunnel. To gain access, you need to raise a tunnel
+## Fully secure VPN tunnel. To gain access, you need to raise a tunnel  
 
-1. Create Vpn connection on smartphone
-Connection paramters:
-**Type**: L2TP/IPSec PSK
-**Server Address**: <YOUR_IP>
-**Shared IPSec Key**: 5TpfVoyORsfy72i3p2Cvmg8
-**username**: vpnUser
-**password**: vpnUser
-2. Open and use application GSM Remote Ctrl
+1. Create Vpn connection on smartphone  
+Connection paramters:  
+**Type**: L2TP/IPSec PSK  
+**Server Address**: <YOUR_IP>  
+**Shared IPSec Key**: 5TpfVoyORsfy72i3p2Cvmg8  
+**username**: vpnUser  
+**password**: vpnUser  
+2. Open and use application GSM Remote Ctrl  
