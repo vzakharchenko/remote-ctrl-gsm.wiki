@@ -6,6 +6,6 @@
 [WiFi Extender](https://github.com/vzakharchenko/remote-ctrl-gsm/wiki/WiFi-Extender)
 
 ## Other
-[GSM Extender via another mikrotik router with public access](https://github.com/vzakharchenko/remote-ctrl-gsm/wiki/WiFi-Extender)
+[GSM Extender via another mikrotik router with public access](https://github.com/vzakharchenko/remote-ctrl-gsm/wiki/gsm-extender-home)
 
 
