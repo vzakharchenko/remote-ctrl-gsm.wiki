@@ -1,6 +1,6 @@
 # Installation Type
 ## Cloud
-[GSM Extender via hetzner cloud](https://github.com/vzakharchenko/remote-ctrl-gsm/wiki/gsm-extender-hetzner-cloud)
+[GSM Extender via hetzner cloud](https://github.com/vzakharchenko/remote-ctrl-gsm/wiki/gsm-extender-hetzner-cloud)  
 [GSM Extender via Scaleway cloud](https://github.com/vzakharchenko/remote-ctrl-gsm/wiki/gsm-extender-scaleway-cloud)
 
 ## WiFi Extender
