@@ -219,6 +219,21 @@ Where
 **PHONE MAC** - password from network  
 **set sim-slot=up** - use upper SIM card  
 
+## Change Application with VPN access
+1. Download  OUTLANDER_PHEV.apk from [github release](https://github.com/vzakharchenko/remote-ctrl-gsm/releases) 
+2. install OUTLANDER_PHEV.apk on phone
+3. set cloud ip on Phone storage ```/storage/emulated/0/phev/ip.txt```  
+4. set port 7894 on Phone storage ```/storage/emulated/0/phev/port.txt```  
+
+## Build Application with VPN access (Optional)
+Instead of using release version of application you can build your own
+```
+git clone https://github.com/vzakharchenko/remote-ctrl-gsm
+./generateKey.sh
+cd cloud
+./buildAndSignCloudApk.sh
+```  
+install OUTLANDER_CLOUD_PHEV.apk on phone  
 
 
 
