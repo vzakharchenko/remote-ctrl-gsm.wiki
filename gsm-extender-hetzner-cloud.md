@@ -39,7 +39,37 @@ chmod +x ubuntu.install
 9. after reboot, the PPTP server will be configured
 
 ## Configure Mikrotik ltap mini lte kit
-TODO: need to create script to automatically generate configuration
+
+### using bash script
+-checkout the latest version
+```
+git clone https://github.com/vzakharchenko/remote-ctrl-gsm
+cd remote-ctrl-gsm/mikrotik/scripts
+```
+- help command
+```
+./generateConfiguration.sh --help
+```
+- Example:
+```
+git clone https://github.com/vzakharchenko/remote-ctrl-gsm
+cd remote-ctrl-gsm/mikrotik/scripts
+
+export CONNECTION_TYPE="cloud"
+export WIFI_SSID="TEST_SSID"
+export WIFI_PASSWORD="password"
+export CAR_SSID="REMOTEXXxxxx"
+export CAR_PASSWORD="EVREMOTE_PASSWORD"
+export CAR_MAC="<PHONE MAC>"
+export VPN_TYPE="pptp"
+export VPN_PROTOCOL="chap"
+export VPN_HOST="XXX.XXX.XXX.XXX"
+export VPN_USERNAME="<username>"
+export VPN_PASSWORD="<password>"
+
+./generateConfiguration.sh
+```
+### Manual Configuration
 ```
 /interface lte
 set [ find ] name=lte1
