@@ -69,7 +69,13 @@ export VPN_PASSWORD="<password>"
 
 ./generateConfiguration.sh
 ```
-### Manual Configuration
+Result: mikrotik.rsc
+
+- import configuration on Mikrotik ltap mini lte kit
+```
+/import file-name=mikrotik.rsc
+``` 
+### Manual Configuration instead of using bash script
 ```
 /interface lte
 set [ find ] name=lte1
