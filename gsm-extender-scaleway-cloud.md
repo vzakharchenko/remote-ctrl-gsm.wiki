@@ -28,16 +28,107 @@ ssh root@XXX.XXX.XXX.XXX
 where
 *XXX.XXX.XXX.XXX* is your Server IP
 
-7. Run Docker container with PPTP server
+7. Run Docker container with PPTP server or L2TP Server(more secured)
+- PPTP
 ```
 curl -sSL https://raw.githubusercontent.com/vzakharchenko/remote-ctrl-gsm/master/cloud/ubuntu.install -o ubuntu.install
 chmod +x ubuntu.install
 ./ubuntu.install
 ```
-8. create PPTP username and password
-9. after reboot, the PPTP server will be configured
+- L2TP with IPSec
+```
+curl -sSL https://raw.githubusercontent.com/vzakharchenko/remote-ctrl-gsm/master/cloud/ubuntu.L2TP.install -o ubuntu.install
+chmod +x ubuntu.install
+./ubuntu.install
+```
+
+8. create PPTP/L2TP username and password
+9. after reboot, the PPTP/L2TP server will be configured
+
 
 ## Configure Mikrotik ltap mini lte kit
+
+### using bash script
+-checkout the latest version
+```
+git clone https://github.com/vzakharchenko/remote-ctrl-gsm
+cd remote-ctrl-gsm/mikrotik/scripts
+```
+- help command
+```
+./generateConfiguration.sh --help
+```
+- Example PPTP:
+```
+git clone https://github.com/vzakharchenko/remote-ctrl-gsm
+cd remote-ctrl-gsm/mikrotik/scripts
+
+export CONNECTION_TYPE="cloud"
+export WIFI_SSID="WIFI_SSID"
+export WIFI_PASSWORD="WIFI_PASSWORD"
+export CAR_SSID="REMOTEXXxxxx"
+export CAR_PASSWORD="EVREMOTE_PASSWORD"
+export CAR_MAC="<PHONE MAC>"
+export VPN_TYPE="pptp"
+export VPN_PROTOCOL="ms-chapv2"
+export VPN_HOST="XXX.XXX.XXX.XXX"
+export VPN_USERNAME="<CLOUD_USER>"
+export VPN_PASSWORD="<CLOUD_PASSWORD>"
+
+./generateConfiguration.sh
+```
+**Result:** mikrotik.rsc  
+
+Where  
+**XXX.XXX.XXX.XXX** - [IP from the server inside hetzner cloud](#configure-scaleway-cloud)  
+**CLOUD_USER** - PPTP Username ([step 8](#configure-scaleway-cloud))  
+**CLOUD_PASSWORD** - PPTP password ([step 8](#configure-scaleway-cloud))  
+**WIFI_SSID** - Network name with access to the Internet and the Car network  
+**WIFI_PASSWORD** - password from network  
+**REMOTEXXxxxx** - Name of network in OUTLANDER PHEV (REMOTE55peee)  
+**EVREMOTE_PASSWORD** - password from network  
+**PHONE MAC** - password from network  
+
+
+- Example L2TP with IPSec(more secured):
+```
+git clone https://github.com/vzakharchenko/remote-ctrl-gsm
+cd remote-ctrl-gsm/mikrotik/scripts
+
+export CONNECTION_TYPE="cloud"
+export WIFI_SSID="WIFI_SSID"
+export WIFI_PASSWORD="WIFI_PASSWORD"
+export CAR_SSID="REMOTEXXxxxx"
+export CAR_PASSWORD="EVREMOTE_PASSWORD"
+export CAR_MAC="<PHONE MAC>"
+export VPN_TYPE="l2tp"
+export VPN_PROTOCOL="chap"
+export VPN_HOST="XXX.XXX.XXX.XXX"
+export USE_IPSEC="yes"
+export VPN_IPSEC="<IPSEC_PSK>"
+export VPN_USERNAME="CLOUD_USER"
+export VPN_PASSWORD="CLOUD_PASSWORD"
+
+./generateConfiguration.sh
+```
+**Result: **mikrotik.rsc  
+Where  
+**XXX.XXX.XXX.XXX** - [IP from the server inside Scaleway cloud](#configure-scaleway-cloud)  
+**CLOUD_USER** - L2TP Username ([step 8](#configure-scaleway-cloud))  
+**CLOUD_PASSWORD** - L2TP password ([step 8](#configure-scaleway-cloud))  
+**WIFI_SSID** - Network name with access to the Internet and the Car network  
+**WIFI_PASSWORD** - password from network  
+**REMOTEXXxxxx** - Name of network in OUTLANDER PHEV (REMOTE55peee)  
+**EVREMOTE_PASSWORD** - password from network  
+**USE_IPSEC** - use IpSec  
+**VPN_IPSEC** - IpSec shared secret  
+
+- import configuration on Mikrotik ltap mini lte kit
+```
+/import file-name=mikrotik.rsc
+``` 
+### Manual Configuration instead of using bash script
+
 TODO: need to create script to automatically generate configuration
 ```
 /interface lte
